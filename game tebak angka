@@ -1,0 +1,88 @@
+from termcolor import cprint, colored
+from terminalcolorpy import colored, printcolor
+import random
+import time
+import os
+
+def welcome():
+    os.system("cls" if os.name == "nt" else "clear")
+    print(colored(" "*70, color="#F18FC0", highlight="#F54BA0"))
+    print(colored("                    G A M E  T E B A K  A N G K A                     ", color="#FFFFFF", highlight="#FC6CB4"))
+    print(colored(" "*70, color="#F18FC0", highlight="#F89AC9"))
+
+    print("\nSelamat Datang di Game Tebak Angka")
+    print("   |Pada permainan ini, kamu akan diminta untuk menebak angka 1-100.")
+    print("   |Kamu akan diberikan kesempatan menebak sebanyak 5 kali.")
+    print("   |Setiap menebak angka, kesempatan menebakmu akan berkurang 1.")
+    print("   |Permainan akan berakhir jika kamu dapat menebak secret number-nya, ")
+    print("   |atau jika kesempatan menebakmu telah habis.\n")
+
+def menebak():
+    kata = "menebak...\n"
+    for huruf in kata:
+        print(huruf, end='', flush=True)
+        time.sleep(0.2)
+
+def bermain():
+    secret = random.randint(1,100)
+    chance = 0
+    trying = 5
+
+    print("\nTebak Angka dari 1 sampai 100")
+    print(f"Kesempatan menjawab: {trying} kali\n")
+    
+    while chance < trying:
+        try:
+            life = trying-chance
+
+            guess = int(input("Masukan tebakanmu: "))
+            menebak()
+            
+            if guess<1 or guess>100:
+                print(colored("Masukkan angka antara 1 sampai 100!\n", color="#FF0000"))
+                continue
+
+            if guess==secret:
+                print(colored("\nSELAMAT!", color="#6AFB54"))
+                print(f"Kamu benar! Secret number-nya adalah {secret}")
+                print(f"Kamu berhasil menebak dalam {chance} kali percobaan")
+                break
+
+            diff = abs(guess-secret)
+
+            if guess < secret:
+                if diff <= 5:
+                    print("Hampir benar (terlalu kecil)")
+                else:
+                    print("Terlalu kecil")
+            else:
+                if diff <= 5:
+                    print("Hampir benar (terlalu besar)")
+                else:
+                    print("Terlalu besar")
+            
+            print(f"Sisa nyawa: {life-1}\n")
+            chance+=1
+            
+        except ValueError:
+            print(colored("Masukkan angka yang valid!\n", color="#FF0000"))
+    
+    if chance == trying and guess!=secret:
+        print(colored("                 G A M E  O V E R                 ", color="#FFFFFF", highlight="#FF0000"))
+        print(f"Secret number-nya adalah {secret}.")
+        print("Semoga kamu beruntung lain kali.")
+
+welcome()
+memulai = input("Mulai Bermain? (Ya/Tidak): ")
+
+while True:
+    if memulai == "Ya" or memulai == "ya" or memulai == "YA":
+        bermain()
+        print(colored("\nTerimakasih sudah bermain!", color="#F54BA0"))
+        break
+    if memulai=="Tidak" or memulai=="tidak" or memulai=="TIDAK":
+        print(colored("Baiklah, mari bermain lain kali ><", color="#F54BA0"))
+        break
+    else:
+        print(colored("Pilihan Tidak Valid!", color="#FF0000"))
+        break
